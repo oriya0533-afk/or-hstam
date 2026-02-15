@@ -1,0 +1,1273 @@
+<!DOCTYPE html>  
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>אור הסת"ם — תשמישי קדושה מהודרים</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon"> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Base Styles */
+  :root {
+    --bg-dark: #0A0A0A;           /* כהה מאוד, בסיס */
+    --bg-medium: #151515;         /* קצת יותר בהיר, לכרטיסים */
+    --text-light: #E0E0E0;        /* טקסט בהיר */
+    --text-muted: #A0A0A0;        /* טקסט עמום */
+    --accent-gold: #D4AF37;       /* זהב יוקרתי */
+    --accent-gold-light: #F0C459; /* זהב בהיר יותר */
+    --red: #D32F2F;               /* אדום לאזהרות/הדגשות */
+    --green: #4CAF50;             /* ירוק לוואטסאפ/הצלחה */
+    --border-subtle: rgba(255,255,255,0.08); /* קו הפרדה עדין */
+    --shadow-dark: rgba(0,0,0,0.4);
+    --shadow-light: rgba(212,175,55,0.15); /* צל עדין לזהב */
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Heebo', sans-serif; 
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+    direction: rtl; 
+    text-align: right; 
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent-gold); }
+  button, .icon-btn, .menu-icon, .cart-icon, .edit-btn { cursor: pointer; border: none; background: none; }
+  
+  /* Focus States for Accessibility */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-gold-light);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+
+  /* Utilities */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 15px; } 
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px;
+    background: rgba(10,10,10,0.8); 
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 15px var(--shadow-dark);
+  }
+  .topbar .logo-text {
+    font-family: 'Alef', sans-serif; 
+    font-size: 26px; font-weight: 700;
+    color: var(--accent-gold);
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(212,175,55,0.4);
+  }
+  .topbar .left-controls, .topbar .right-controls { display: flex; align-items: center; gap: 18px; }
+  .topbar .icon-btn { font-size: 24px; color: var(--text-light); transition: color 0.3s ease; }
+  .topbar .icon-btn:hover { color: var(--accent-gold-light); }
+  
+  /* NEW: Edit Mode Button */
+  .edit-btn { 
+      font-size: 20px; 
+      color: var(--text-muted); 
+      padding: 5px; 
+      border-radius: 5px;
+      margin-left: 10px;
+      transition: color 0.3s ease, background-color 0.3s ease;
+  }
+  .edit-btn:hover {
+      color: var(--accent-gold);
+  }
+  .edit-btn.active {
+      color: white;
+      background-color: var(--red);
+      box-shadow: 0 0 10px rgba(211,47,47,0.5);
+  }
+
+  .cart-icon { position: relative; }
+  .cart-count {
+    position: absolute; top: -8px; left: -8px;
+    background: var(--red); color: white;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 13px; font-weight: 700;
+    transition: transform 0.3s ease;
+  }
+  .cart-count.bump { transform: scale(1.3); }
+
+  /* Main Menu (Hamburger) */
+  .menu-content {
+    display: none; position: fixed; top: 70px; right: 20px;
+    width: 250px; background: var(--bg-medium);
+    border: 1px solid var(--border-subtle); border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-dark);
+    z-index: 999; overflow: hidden;
+    transform: translateY(-10px); opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .menu-content.open { display: block; transform: translateY(0); opacity: 1; }
+  .menu-content a {
+    display: block; padding: 15px 20px;
+    color: var(--text-light); font-size: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .menu-content a:last-child { border-bottom: none; }
+  .menu-content a:hover { background-color: rgba(255,255,255,0.05); color: var(--accent-gold); }
+
+  /* Hero / Banner */
+  .hero-banner {
+    position: relative; height: 400px; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-dark), #000000);
+  }
+  .hero-banner img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.3; 
+    filter: brightness(0.6);
+    transition: transform 6s ease-out; 
+  }
+  .hero-banner img.animate { transform: scale(1.05); } 
+  .hero-content {
+    position: relative; z-index: 10;
+    color: white;
+    text-shadow: 0 2px 10px var(--shadow-dark);
+    opacity: 0; transform: translateY(20px);
+    animation: fadeInSlideUp 0.8s ease-out 0.3s forwards;
+  }
+  .hero-content h1 {
+    font-family: 'Alef', sans-serif;
+    font-size: 56px; margin: 0 0 10px;
+    color: var(--accent-gold-light);
+  }
+  .hero-content p {
+    font-size: 22px; font-weight: 300; margin: 0;
+  }
+
+  /* Category Filters (Scrollable) */
+  .category-filters {
+    padding: 25px 0;
+    background-color: var(--bg-medium);
+    border-bottom: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.3);
+  }
+  .filter-list {
+    display: flex; overflow-x: auto;
+    gap: 12px; padding: 0 15px; 
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-list::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-light);
+    padding: 10px 20px; border-radius: 25px;
+    font-weight: 500; font-size: 16px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .filter-btn:hover { background-color: rgba(255,255,255,0.1); transform: translateY(-2px); }
+  .filter-btn.active {
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+    color: var(--bg-dark);
+    font-weight: 700;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    border-color: var(--accent-gold);
+  }
+
+  /* Products Grid (Vertical Scroll Only) */
+  .products-section { padding: 40px 0; }
+  .product-category-group { margin-bottom: 60px; opacity: 0; transform: translateY(20px); animation: fadeInSlideUp 0.8s ease-out forwards; }
+  .product-category-group:nth-child(2) { animation-delay: 0.1s; }
+  .product-category-group:nth-child(3) { animation-delay: 0.2s; }
+  .product-category-group:nth-child(4) { animation-delay: 0.3s; }
+
+  .category-header {
+    font-family: 'Alef', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--accent-gold); text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+  }
+  .category-header::after {
+    content: ''; position: absolute; bottom: -10px; left: 50%;
+    transform: translateX(-50%); width: 80px; height: 3px;
+    background: var(--accent-gold-light); border-radius: 2px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 30px;
+  }
+
+  /* Product Card */
+  .product-card {
+    background: var(--bg-medium);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    opacity: 0; transform: translateY(20px); animation: fadeInSlideUp 0.6s ease-out forwards;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 35px var(--shadow-dark), 0 0 20px var(--shadow-light);
+    border-color: var(--accent-gold);
+  }
+
+  /* Style for Editable elements */
+  [contenteditable="true"] {
+      border: 1px solid var(--red);
+      padding: 5px;
+      margin: -5px;
+      border-radius: 5px;
+      outline: none;
+      cursor: text;
+  }
+  .product-card[data-editing="true"]:hover {
+      border-color: var(--red);
+      transform: none; /* Disable hover animation in edit mode */
+      box-shadow: 0 0 20px rgba(211,47,47,0.5);
+  }
+  /* Hide Add to Cart in Edit Mode */
+  [data-editing="true"] .product-actions {
+      display: flex; /* Keep actions visible to show 'Remove' button */
+  }
+  
+
+  .product-thumb {
+    width: 100%; height: 200px;
+    overflow: hidden; position: relative;
+    background: rgba(255,255,255,0.03);
+  }
+  .product-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-thumb img {
+    transform: scale(1.08); 
+  }
+  /* NEW: Add placeholder for image change in edit mode */
+  .product-card[data-editing="true"] .product-thumb::after {
+      content: 'לחץ על התמונה כדי לשנות (באמצעות קוד)';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.7);
+      color: var(--red);
+      display: flex; justify-content: center; align-items: center;
+      font-size: 14px; font-weight: bold;
+      opacity: 1;
+  }
+
+  .product-info {
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 8px; flex-grow: 1;
+    text-align: right;
+  }
+  .product-info h3 {
+    margin: 0; font-size: 22px; font-weight: 700;
+    color: var(--accent-gold);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .product-info .price-tag {
+    font-size: 18px; font-weight: 700; color: var(--accent-gold-light);
+  }
+  .product-info p {
+    margin: 0; font-size: 15px; line-height: 1.5;
+    color: var(--text-muted);
+    flex-grow: 1; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  }
+
+  .product-actions { padding: 0 20px 20px; }
+  .btn-primary {
+    width: 100%; padding: 12px 20px; border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+    color: var(--bg-dark); font-size: 18px; font-weight: 700;
+    box-shadow: 0 6px 20px var(--shadow-light);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px var(--shadow-light);
+  }
+  .btn-secondary { 
+    background: rgba(255,255,255,0.1);
+    color: var(--text-light);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+  
+  /* NEW: Edit Mode Banner & Button */
+  .edit-banner {
+      position: fixed;
+      top: 70px; /* מתחת לטופ-בר */
+      right: 0;
+      left: 0;
+      z-index: 1000;
+      background-color: var(--red);
+      color: white;
+      padding: 10px 15px;
+      text-align: center;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+  }
+
+  body.edit-mode-active .edit-banner {
+      display: block;
+  }
+
+  .edit-banner button {
+      background: white;
+      color: var(--red);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-right: 15px;
+      transition: background-color 0.2s;
+  }
+
+  .edit-banner button:hover {
+      background: var(--text-muted);
+  }
+
+
+  /* Product Modal */
+  .modal {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    z-index: 2000; display: none; justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .modal.open { display: flex; opacity: 1; }
+  .modal-content {
+    width: 95%; max-width: 800px; max-height: 90%;
+    background: var(--bg-medium); border: 1px solid var(--border-subtle);
+    border-radius: 16px; box-shadow: 0 15px 50px var(--shadow-dark);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translateY(20px); opacity: 0;
+    animation: fadeInSlideUp 0.4s ease-out forwards;
+  }
+  .modal.open .modal-content { transform: translateY(0); opacity: 1; }
+
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 25px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .modal-header h2 {
+    margin: 0; font-family: 'Alef', sans-serif; font-size: 30px;
+    color: var(--accent-gold-light);
+  }
+  .modal-close { font-size: 36px; color: var(--text-muted); transition: color 0.3s ease; }
+  .modal-close:hover { color: var(--accent-gold); }
+
+  .modal-body { display: flex; flex-direction: column; padding: 25px; overflow-y: auto; gap: 25px; }
+  .modal-image-col { flex: 1; text-align: center; }
+  .modal-image-col img {
+    max-width: 100%; height: auto; max-height: 350px;
+    border-radius: 10px; object-fit: cover;
+    box-shadow: 0 8px 25px var(--shadow-dark);
+  }
+  .modal-details-col { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+  .modal-price { font-size: 28px; font-weight: 700; color: var(--accent-gold); }
+  .modal-description { font-size: 16px; line-height: 1.6; color: var(--text-light); }
+  .modal-actions-bottom {
+    display: flex; gap: 15px; margin-top: 20px;
+    border-top: 1px solid var(--border-subtle); padding-top: 20px;
+  }
+  .modal-actions-bottom .btn-primary { flex: 1; }
+  .modal-actions-bottom .btn-secondary { flex: 1; background: var(--bg-dark); border: 1px solid var(--border-subtle); color: var(--text-light);}
+  .modal-actions-bottom .btn-secondary:hover{ background: rgba(255,255,255,0.05);}
+  
+  /* Media Query for Modal - Desktop Layout */
+  @media (min-width: 768px) {
+    .modal-body { flex-direction: row; }
+  }
+
+  /* Cart Modal (Refined) */
+  .cart-modal { 
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+    z-index: 2000; 
+    display: none; 
+    justify-content: center; align-items: center;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .cart-modal.open { display: flex; opacity: 1; }
+
+  .cart-content { 
+    width: 95%; max-width: 450px; 
+    max-height: 90%;
+    background: var(--bg-medium); border: 1px solid var(--border-subtle);
+    border-radius: 16px; 
+    box-shadow: 0 15px 50px var(--shadow-dark);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translateY(20px); opacity: 0;
+    animation: fadeInSlideUp 0.4s ease-out forwards;
+  }
+  .cart-modal.open .cart-content { transform: translateY(0); opacity: 1; }
+  
+  .cart-header { 
+    font-family: 'Alef', sans-serif; color: var(--accent-gold); 
+    padding: 20px 25px; 
+    border-bottom: 1px solid var(--border-subtle); 
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-close { font-size: 36px; color: var(--text-muted); cursor: pointer; transition: color 0.3s ease; }
+  .cart-close:hover { color: var(--accent-gold); }
+  
+  .cart-items-list { padding: 0 25px; overflow-y: auto; flex-grow: 1; }
+
+  .cart-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;}
+  .item-details span { display: block; color: var(--accent-gold-light); font-weight: 600; font-size: 17px; }
+  .item-details small { color: var(--text-muted); font-size: 13px;}
+  .item-controls { display: flex; align-items: center; gap: 8px;}
+  .item-controls button { background: var(--accent-gold); color: var(--bg-dark); width: 28px; height: 28px; border-radius: 50%; font-weight: 700; font-size: 18px; line-height: 1;}
+  .item-controls span { font-weight: 700; }
+
+  .shipping-options { padding: 15px 25px; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); margin: 10px 0;}
+  .shipping-option { color: var(--text-muted); display: block; margin-bottom: 8px; font-size: 15px; }
+  .shipping-option input { accent-color: var(--accent-gold); margin-left: 5px; }
+  
+  .cart-summary { padding: 15px 25px; }
+  .summary-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 16px; }
+  .summary-line.total { font-size: 20px; font-weight: 700; color: var(--accent-gold-light); margin-top: 10px;}
+  .summary-line.total span:last-child { color: var(--accent-gold); }
+  
+  .btn-whatsapp-checkout {
+    background: linear-gradient(90deg, var(--green), #388E3C);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+    font-size: 20px;
+    width: 100%; padding: 15px; border-radius: 0 0 16px 16px;
+    font-weight: 700; color: white;
+  }
+  .btn-whatsapp-checkout:hover { opacity: 0.9; }
+
+  /* Footer */
+  footer {
+    padding: 30px 15px;
+    background-color: var(--bg-dark);
+    color: var(--text-muted); text-align: center;
+    border-top: 1px solid var(--border-subtle);
+  }
+  footer a { color: var(--accent-gold-light); font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+
+  /* Fixed Action Buttons (WhatsApp, Accessibility) */
+  .whatsapp, .accessibility {
+    position: fixed; z-index: 1500;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 50%; box-shadow: 0 10px 30px var(--shadow-dark);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .whatsapp:hover, .accessibility:hover { transform: scale(1.1); }
+  
+  .whatsapp {
+    bottom: 25px; left: 25px; width: 55px; height: 55px;
+    background: linear-gradient(135deg, #25D366, #1AA958); color: white;
+    font-size: 24px;
+  }
+  .accessibility {
+    left: 0; top: 40%; width: 45px; height: 45px; border-radius: 0 50% 50% 0;
+    background: var(--bg-medium); color: var(--accent-gold-light);
+    font-size: 20px;
+    box-shadow: 0 6px 18px var(--shadow-dark);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .access-menu {
+    position: fixed; left: 55px; top: 40%; transform: translateY(-50%) translateX(-10px);
+    background: var(--bg-medium); border: 1px solid var(--border-subtle);
+    padding: 10px; border-radius: 12px;
+    display: none; z-index: 1600;
+    opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 8px 25px var(--shadow-dark);
+  }
+  .access-menu.open { display: block; transform: translateY(-50%) translateX(0); opacity: 1; }
+  .access-menu button {
+    display: block; width: 140px; margin: 8px 0;
+    padding: 10px; background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border-subtle); border-radius: 8px;
+    color: var(--text-light); font-size: 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .access-menu button:hover { background-color: rgba(255,255,255,0.15); transform: translateX(3px); }
+
+  /* Animations */
+  @keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Media Queries for Responsiveness */
+  @media (min-width: 768px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .hero-content h1 { font-size: 64px; }
+    .hero-content p { font-size: 26px; }
+    .category-header { font-size: 38px; }
+  }
+
+  @media (min-width: 1024px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    }
+  }
+</style>
+
+</head>    
+<body>  
+
+<div class="edit-banner" id="editBanner">
+    אתה במצב עריכה. לחץ על טקסט לשינוי, או על "הסר" כדי למחוק מוצר.
+    <button id="copyCodeBtn">העתק נתונים לקוד HTML</button>
+</div>
+<div class="modal" id="productModal" aria-modal="true" role="dialog" aria-labelledby="modalHeader" aria-hidden="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalHeader"></h2>
+      <span class="modal-close" id="modalClose">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-image-col">
+        <img id="modalImage" src="" alt="תמונת מוצר" loading="lazy">
+      </div>
+      <div class="modal-details-col">
+        <div class="modal-price" id="modalPrice"></div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-actions-bottom">
+          <button class="btn-primary" id="modalAddToCartBtn">הוסף לעגלה</button>
+          <button class="btn-secondary" id="modalCheckoutBtn">מעבר לתשלום</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cart-modal" id="cartModal" aria-modal="true" role="dialog" aria-labelledby="cartHeader" aria-hidden="true">
+  <div class="cart-content">
+    <div class="cart-header">
+      <h2 id="cartHeader" style="margin: 0;">🛒 העגלה שלך</h2>
+      <span class="cart-close" id="cartClose" role="button" tabindex="0">&times;</span>
+    </div>
+    <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="shipping-options">
+      <label class="shipping-option">
+        <input type="radio" name="shipping" value="delivery" checked>
+        משלוח עד הבית (+<span id="deliveryCost">40</span>₪)
+      </label>
+      <label class="shipping-option">
+        <input type="radio" name="shipping" value="pickup">
+        איסוף עצמי (חינם)
+      </label>
+    </div>
+    <div class="cart-summary">
+      <div class="summary-line"><span>סה"כ מוצרים:</span> <span id="subtotal">0 ₪</span></div>
+      <div class="summary-line"><span>עלות משלוח:</span> <span id="shippingCost">40 ₪</span></div>
+      <div class="summary-line total"><span>סה"כ לתשלום:</span> <span id="total">0 ₪</span></div>
+    </div>
+    <button class="btn-whatsapp-checkout" id="checkoutBtn" disabled>
+      <span style="font-size:22px">💬</span> מעבר לתשלום בוואטסאפ
+    </button>
+  </div>
+</div>
+
+<div class="topbar">    
+  <div class="left-controls">    
+    <div class="menu-icon" id="menuBtn" role="button" aria-controls="menuContent" aria-expanded="false">☰</div>    
+    <div class="menu-content" id="menuContent" aria-hidden="true">    
+      <a href="#" data-cat="tefillin" onclick="filterByCat('tefillin')">תפילין</a>    
+      <a href="#" data-cat="tallit" onclick="filterByCat('tallit')">טליתות</a>    
+      <a href="#" data-cat="mezuzot" onclick="filterByCat('mezuzot')">מזוזות</a>    
+      <a href="#" data-cat="megillot" onclick="filterByCat('megillot')">מגילות</a>    
+      <a href="#" onclick="filterByCat('all')">כל המוצרים</a>    
+    </div>    
+  </div>    
+  <div class="logo-text">אור הסת"ם</div>    
+  <div class="right-controls">    
+    <button class="edit-btn" id="editModeBtn" title="מצב עריכת תוכן">⚙️</button> 
+    <a class="icon-btn" id="phoneBtn" title="התקשר" href="tel:0536809028">📞</a> 
+    <div class="icon-btn cart-icon" title="עגלה" id="cartBtn" role="button" tabindex="0">🛒<div class="cart-count" id="cartCount">0</div></div>    
+    <div class="icon-btn" title="הזמנות">👤</div> 
+  </div>    
+</div>  
+
+<div class="hero-banner">    
+  <img src="hero-banner.jpg" alt="רקע יוקרתי עם תשמישי קדושה" loading="lazy" class="animate">
+  <div class="hero-content">
+    <h1>אור הסת"ם</h1>
+    <p>תשמישי קדושה מהודרים, בעבודת יד מוקפדת</p>
+  </div>
+</div>  
+
+<div class="category-filters">
+  <div class="container">
+    <div class="filter-list" id="filterBar">    
+      <button class="filter-btn active" data-cat="all" onclick="filterByCat('all')">הכל</button>    
+    </div>  
+  </div>
+</div>
+
+<section class="products-section container" aria-label="מוצרים" id="productSections">    
+  </section>  
+
+<footer>    
+  <div>טלפון: <a href="tel:0536809028">053-6809028</a> &nbsp;|&nbsp; אימייל: <a href="mailto:oriya0533@gmail.com">oriya0533@gmail.com</a></div>    
+  <div style="margin-top:6px; color:var(--text-muted)">פתוח 24 שעות — לא בשבת</div>    
+  <div style="margin-top:8px"><small style="color:rgba(255,255,255,0.2)">© כל הזכויות שמורות — אור הסת"ם</small></div>    
+</footer>  
+
+<div class="whatsapp" id="whatsappBtn" title="כתוב לנו" role="button" tabindex="0">💬</div>  
+<div class="accessibility" id="accessBtn" title="אפשרויות נגישות" role="button" aria-controls="accessMenu" aria-expanded="false">♿</div>    
+<div class="access-menu" id="accessMenu" aria-hidden="true">    
+  <button onclick="adjustFont(1.15)">A+ (הגדל טקסט)</button>    
+  <button onclick="adjustFont(0.9)">A− (הקטן טקסט)</button>    
+  <button onclick="window.location.href='tel:0536809028'">📞 חייג עכשיו</button>    
+</div>  
+
+<script>    
+// =========================================================
+// 🛒 אזור נתוני המוצרים (PRODUCT DATA) - ברירת מחדל מעודכנת
+// זהו המקור הראשי. את הבלוק הזה תצטרך לעדכן לאחר השימוש ב'העתק נתונים לקוד HTML'
+// =========================================================
+let PRODUCTS = [
+    {
+        "id": 1,
+        "cat": "tefillin",
+        "name": "תפילין קומפלט מהודר",
+        "price": 2500,
+        "desc": "סט תפילין קומפלט מהודר ברמת הידור גבוהה, עור איכותי מובחר, פרשיות כשרות למהדרין נכתבות על ידי סופר סת\"ם ירא שמיים ונבדקות בקפדנות.",
+        "img": "prod1a.jpg"
+    },
+    {
+        "id": 11,
+        "cat": "tefillin",
+        "name": "בתי תפילין עבודת יד",
+        "price": 1200,
+        "desc": "בתי תפילין (ללא פרשיות) עשויים עור בהמה עבה ואיכותי, מעוצבים בעבודת יד מקצועית לגימור מושלם ועמידות לאורך שנים. מתאים למי שברשותו כבר פרשיות.",
+        "img": "prod1b.jpg"
+    },
+    {
+        "id": 12,
+        "cat": "tefillin",
+        "name": "פרשיות תפילין כשרות",
+        "price": 800,
+        "desc": "קלף פרשיות כשרות ומהודרות ביותר, נכתבות בכתב יד אשכנזי או ספרדי לבחירת הלקוח. עוברות בדיקת הגהה כפולה ידנית וממוחשבת לוודא כשרות ושלמות.",
+        "img": "prod1c.jpg"
+    },
+    {
+        "id": 2,
+        "cat": "tallit",
+        "name": "טלית צמר יוקרתית",
+        "price": 350,
+        "desc": "טלית צמר רחלה 100% צמר משובח, רכה ונעימה למגע. זמינה במגוון גדלים וצבעים: לבן, פסים שחורים, כחולים או זהב. עבודת קשירה ידנית של הציציות.",
+        "img": "prod2a.jpg"
+    },
+    {
+        "id": 21,
+        "cat": "tallit",
+        "name": "טלית אתאלי עם פסי זהב",
+        "price": 420,
+        "desc": "טלית מהודרת בבד אתאלי יוקרתי, מעוטרת בפסי זהב עדינים ורקמת כסף בחלק העליון. משלבת יופי והידור לטלית ייחודית ומרשימה.",
+        "img": "prod2b.jpg"
+    },
+    {
+        "id": 22,
+        "cat": "tallit",
+        "name": "ציצית קטנה כותנה",
+        "price": 80,
+        "desc": "ציצית קטנה מבד כותנה נושם ונעים, מתאימה ללבישה יומיומית. פתילים כשרים קשורים ידנית לפי המסורת. מומלצת לילדים ונוער.",
+        "img": "prod2c.jpg"
+    },
+    {
+        "id": 3,
+        "cat": "mezuzot",
+        "name": "מזוזה קלף כשר 12 ס\"מ",
+        "price": 250,
+        "desc": "קלף מזוזה כשר בגודל 12 ס\"מ, נכתב על ידי סופר סת\"ם מומחה בכתב אחיד וברור. כל קלף עובר בדיקת כשרות קפדנית ובדיקה ממוחשבת.",
+        "img": "1.jpg"
+    },
+    {
+        "id": 31,
+        "cat": "mezuzot",
+        "name": "מזוזה גודל \"12\"(גודל קלאסי)",
+        "price": 200,
+        "desc": "מזוזה גודל 12 הלכתית נכתבה על ידי סופר ירא שמים דיו כשר וקלף משובח במחיר מציאה!",
+        "img": "prod3b.jpg"
+    },
+    {
+        "id": 32,
+        "cat": "mezuzot",
+        "name": "מזוזה לפתח הבית",
+        "price": 300,
+        "desc": "קלף מזוזה כשר למהדרין 15 ס\"מ עם בית מזוזה יוקרתי . שילוב מושלם של יופי והלכה לפתח הבית.",
+        "img": "prod3c.jpg"
+    },
+    {
+        "id": 4,
+        "cat": "megillot",
+        "name": "בתים למגילת אסתר",
+        "price": 350,
+        "desc": "מגוון בתים יפים ומעוצבים למגילת אסתר שילווה אתכם לפורים הקרב.",
+        "img": "prod4a.jpg"
+    },
+    {
+        "id": 41,
+        "cat": "megillot",
+        "name": "מגילת רות כשרה",
+        "price": 280,
+        "desc": "מגילת רות כתובה על קלף כשר, בכתב סת\"ם ברור וקריא. מוגשת בנרתיק פשוט, מוכנה לקריאה בחג השבועות.",
+        "img": "prod4b.jpg"
+    },
+    {
+        "id": 42,
+        "cat": "megillot",
+        "name": "מגילת אסתר מהודרת",
+        "price": 0,
+        "desc": "מגילת אסתר על קלף כשר, כתב סת\"ם יפהפה. אפשרות לבית מגילה מהודרת, מחיר לפי רמה",
+        "img": "prod4c.jpg"
+    }
+];
+// =========================================================
+
+const CATEGORIES_MAP = {
+    all: 'כל המוצרים',
+    tefillin: 'תפילין מהודרות',
+    tallit: 'טליתות וציציות',
+    mezuzot: 'מזוזות וקלפים',
+    megillot: 'מגילות קודש',
+};
+// =========================================================
+
+// Global Variables
+const SHIPPING_COST = 40;
+let cart = []; 
+let isDelivery = true; 
+let currentModalProductId = null;
+let isEditMode = false; 
+
+// Helper to format currency
+const formatPrice = (price) => price.toLocaleString() + ' ₪';
+
+/* ========================================================= */
+/* ===== Edit Mode Functions & Persistence (Local Storage) */
+/* ========================================================= */
+
+function loadProductsFromStorage() {
+    const storedProducts = localStorage.getItem('OhrHastamProducts');
+    if (storedProducts) {
+        PRODUCTS = JSON.parse(storedProducts);
+        console.log("Products loaded from Local Storage.");
+    }
+}
+
+function saveProductsToStorage() {
+    localStorage.setItem('OhrHastamProducts', JSON.stringify(PRODUCTS));
+    console.log("Products saved to Local Storage.");
+    // No alert here, done automatically when exiting edit mode
+}
+
+function toggleEditMode() {
+    isEditMode = !isEditMode;
+    const btn = document.getElementById('editModeBtn');
+    const banner = document.getElementById('editBanner');
+    
+    if (isEditMode) {
+        btn.classList.add('active');
+        document.body.classList.add('edit-mode-active');
+        banner.style.display = 'block';
+        enableEditing();
+    } else {
+        btn.classList.remove('active');
+        document.body.classList.remove('edit-mode-active');
+        banner.style.display = 'none';
+        disableEditing();
+        extractAndSaveChanges(); 
+        renderProducts(document.querySelector('.filter-btn.active').dataset.cat || 'all');
+        updateCartDisplay(); 
+        alert("יצאת ממצב עריכה. השינויים נשמרו בזיכרון הדפדפן. לחץ על 'העתק נתונים לקוד HTML' אם ברצונך לשמור אותם לצמיתות.");
+    }
+}
+
+function enableEditing() {
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.setAttribute('data-editing', 'true');
+        card.querySelectorAll('h3, p, .price-tag').forEach(el => {
+            el.setAttribute('contenteditable', 'true');
+        });
+        // Disable product modal click
+        card.onclick = (e) => { e.stopPropagation(); }; 
+    });
+}
+
+function disableEditing() {
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.removeAttribute('data-editing');
+        card.querySelectorAll('[contenteditable="true"]').forEach(el => {
+            el.removeAttribute('contenteditable');
+        });
+        // Re-enable product modal click
+        const productId = card.dataset.id;
+        card.onclick = () => openProductModal(parseInt(productId));
+    });
+}
+
+function extractAndSaveChanges() {
+    // Collect all updated data from the DOM
+    PRODUCTS.forEach(product => {
+        const card = document.querySelector(`.product-card[data-id="${product.id}"]`);
+        if (card) {
+            const nameEl = card.querySelector('h3');
+            const priceEl = card.querySelector('.price-tag');
+            const descEl = card.querySelector('p');
+
+            if (nameEl) {
+                product.name = nameEl.textContent.trim();
+            }
+            if (descEl) {
+                product.desc = descEl.textContent.trim();
+            }
+            if (priceEl) {
+                // Extract only numbers (for price)
+                const priceText = priceEl.textContent.replace(/[^\d]/g, ''); 
+                product.price = parseInt(priceText) || 0; // Use 0 if conversion fails
+            }
+        }
+    });
+
+    saveProductsToStorage();
+}
+
+// NEW: Function to prepare and copy the code snippet
+document.getElementById('copyCodeBtn').addEventListener('click', () => {
+    extractAndSaveChanges(); // Ensure data is up-to-date in PRODUCTS array
+    
+    const productsJson = JSON.stringify(PRODUCTS, null, 4); // Format with 4 spaces for readability
+
+    // Copy only the JSON data (including the brackets)
+    navigator.clipboard.writeText(productsJson).then(() => {
+        alert("✅ הנתונים המעודכנים הועתקו ללוח! עכשיו פתח את קובץ ה-HTML, אתר את הבלוק של 'let PRODUCTS = [...]' והחלף את כל הנתונים בתוך הסוגריים המרובעים בנתונים שהעתקת.");
+    }).catch(err => {
+        console.error('Failed to copy text: ', err);
+        alert('❌ שגיאה בהעתקה. אנא פתח את הקונסול (F12) והקלד: localStorage.getItem("OhrHastamProducts") והעתק ידנית.');
+    });
+});
+
+
+/* ========================================================= */
+/* ===== Cart Management (Minor refinements) ===== */
+/* ========================================================= */
+function updateCartDisplay() {
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = totalItems;
+  let subtotal = 0;
+  const cartItemsList = document.getElementById('cartItemsList');
+  cartItemsList.innerHTML = ''; 
+
+  if (cart.length === 0) {
+    cartItemsList.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px;">העגלה ריקה. הגיע הזמן לבחור מוצרים מהודרים!</div>';
+  } else {
+    cart.forEach(item => {
+      // Find the current product price from the updated PRODUCTS array
+      const currentProduct = PRODUCTS.find(p => p.id === item.id);
+      const currentPrice = currentProduct ? currentProduct.price : item.price; // Use item.price if product removed
+      
+      const itemTotal = currentPrice * item.quantity;
+      subtotal += itemTotal;
+      const itemHtml = `
+        <div class="cart-item" data-id="${item.id}">
+          <div class="item-details">
+            <span>${item.name}</span>
+            <small>מחיר: ${formatPrice(currentPrice)}</small>
+          </div>
+          <div class="item-controls">
+            <button onclick="updateItemQuantity(${item.id}, -1)" aria-label="הפחת כמות">-</button>
+            <span class="item-quantity">${item.quantity}</span>
+            <button onclick="updateItemQuantity(${item.id}, 1)" aria-label="הוסף כמות">+</button>
+          </div>
+        </div>
+      `;
+      cartItemsList.innerHTML += itemHtml;
+    });
+  }
+
+  const currentShippingCost = isDelivery ? SHIPPING_COST : 0;
+  const total = subtotal + currentShippingCost;
+
+  document.getElementById('subtotal').textContent = formatPrice(subtotal);
+  document.getElementById('shippingCost').textContent = currentShippingCost > 0 ? formatPrice(currentShippingCost) : 'חינם';
+  document.getElementById('total').textContent = formatPrice(total);
+  document.getElementById('checkoutBtn').disabled = cart.length === 0;
+}
+
+function addItemToCart(id, name, price) {
+  const existingItem = cart.find(item => item.id === id);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    // When adding, use the current product data
+    const product = PRODUCTS.find(p => p.id === id);
+    if (!product) return;
+    cart.push({ id: id, name: product.name, price: product.price, quantity: 1 });
+  }
+  updateCartDisplay();
+  const cartCountElem = document.getElementById('cartCount');
+  cartCountElem.classList.add('bump');
+  setTimeout(() => cartCountElem.classList.remove('bump'), 300);
+}
+
+function updateItemQuantity(id, change) {
+  const itemIndex = cart.findIndex(item => item.id === id);
+  if (itemIndex > -1) {
+    const item = cart[itemIndex];
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      cart.splice(itemIndex, 1); 
+    }
+    updateCartDisplay();
+  }
+}
+
+// Cart Modal Open/Close
+const cartModal = document.getElementById('cartModal');
+document.getElementById('cartBtn').addEventListener('click', () => {
+  if(isEditMode) return;
+  cartModal.classList.add('open');
+  cartModal.setAttribute('aria-hidden', 'false');
+  updateCartDisplay(); 
+});
+document.getElementById('cartClose').addEventListener('click', () => {
+  cartModal.classList.remove('open');
+  cartModal.setAttribute('aria-hidden', 'true');
+});
+cartModal.addEventListener('click', (e) => {
+  if (e.target === cartModal) { 
+    cartModal.classList.remove('open');
+    cartModal.setAttribute('aria-hidden', 'true');
+  }
+});
+document.getElementById('cartClose').addEventListener('keydown', (e) => { 
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    cartModal.classList.remove('open');
+    cartModal.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// Shipping options change
+document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+  radio.addEventListener('change', (e) => {
+    isDelivery = e.target.value === 'delivery';
+    updateCartDisplay();
+  });
+});
+
+// WhatsApp Checkout
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (cart.length === 0) return;
+
+  const subtotal = cart.reduce((sum, item) => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      const price = product ? product.price : item.price;
+      return sum + (price * item.quantity);
+  }, 0);
+
+  const shippingCost = isDelivery ? SHIPPING_COST : 0;
+  const total = subtotal + shippingCost;
+  const shippingText = isDelivery ? `משלוח עד הבית (+${formatPrice(SHIPPING_COST)})` : 'איסוף עצמי (חינם)';
+
+  let message = "שלום, אני מעוניין לבצע הזמנה:\n\n";
+  message += "=== פירוט מוצרים ===\n";
+  cart.forEach(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      const price = product ? product.price : item.price;
+      message += `* ${item.name} | כמות: ${item.quantity} | סה"כ: ${formatPrice(price * item.quantity)}\n`;
+  });
+  message += "======================\n";
+  message += `* סה"כ מוצרים: ${formatPrice(subtotal)}\n`;
+  message += `* אפשרות משלוח: ${shippingText}\n`;
+  message += `* עלות משלוח: ${formatPrice(shippingCost)}\n`;
+  message += `* סה"כ לתשלום: ${formatPrice(total)}\n\n`;
+  message += "אשמח שתחזרו אליי להמשך תהליך התשלום.";
+
+  const encodedMessage = encodeURIComponent(message);
+  window.open(`https://wa.me/972536809028?text=${encodedMessage}`, "_blank");
+});
+
+
+/* ========================================================= */
+/* ===== Product Rendering (Enhanced) ===== */
+/* ========================================================= */
+function createProductCard(product) {
+    return `
+      <article class="product-card" 
+               data-id="${product.id}" 
+               data-cat="${product.cat}" 
+               onclick="${isEditMode ? 'event.stopPropagation()' : 'openProductModal(' + product.id + ')'}">    
+        <div class="product-thumb">
+          <img src="${product.img}" alt="${product.name}" loading="lazy">
+        </div>    
+        <div class="product-info">    
+          <h3 data-field="name">${product.name}</h3>    
+          <span class="price-tag" data-field="price">${formatPrice(product.price)}</span>
+          <p data-field="desc">${product.desc}</p>    
+        </div>    
+        <div class="product-actions" style="display: flex; gap: 10px;">
+            <button class="btn-primary" 
+                style="flex: 2; ${isEditMode ? 'display: none;' : ''}" 
+                onclick="event.stopPropagation(); addItemToCart(${product.id}, '${product.name}', ${product.price})">הוסף לעגלה</button>
+            
+            <button class="btn-secondary" 
+                style="flex: 1; background: var(--red); color: white; ${isEditMode ? '' : 'display: none;'}" 
+                onclick="event.stopPropagation(); removeProduct(${product.id})">הסר</button> 
+        </div>    
+      </article>
+    `;
+}
+
+// Function to remove a product (only works in Edit Mode)
+function removeProduct(id) {
+    if (!isEditMode) return;
+    if (confirm(`בטוח שברצונך להסיר את המוצר ID ${id} מהרשימה?`)) {
+        PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+        saveProductsToStorage();
+        renderProducts(document.querySelector('.filter-btn.active').dataset.cat || 'all');
+        if(isEditMode) enableEditing(); 
+    }
+}
+
+
+function renderProducts(filterCategory = 'all') {
+    const sectionsContainer = document.getElementById('productSections');
+    sectionsContainer.innerHTML = '';
+    
+    let categoriesToRender = Array.from(new Set(PRODUCTS.map(p => p.cat)));
+    
+    if (filterCategory !== 'all') {
+        categoriesToRender = categoriesToRender.filter(cat => cat === filterCategory);
+    }
+
+    categoriesToRender.forEach(cat => {
+        const productsInSection = PRODUCTS.filter(p => p.cat === cat);
+        if (productsInSection.length === 0) return; 
+
+        const groupHtml = `
+            <div class="product-category-group" id="group-${cat}" data-category="${cat}">
+                <div class="category-header">${CATEGORIES_MAP[cat]}</div>
+                <div class="products-grid">
+                    ${productsInSection.map(createProductCard).join('')}
+                </div>
+            </div>
+        `;
+        sectionsContainer.innerHTML += groupHtml;
+    });
+
+    // If in edit mode, apply editing state to newly rendered cards
+    if (isEditMode) {
+        enableEditing();
+    }
+}
+
+function renderFilterBar() {
+    const filterBar = document.getElementById('filterBar');
+    const categories = Array.from(new Set(PRODUCTS.map(p => p.cat)));
+    
+    filterBar.innerHTML = `<button class="filter-btn active" data-cat="all" onclick="filterByCat('all')">הכל</button>`;
+
+    categories.forEach(cat => {
+        const btnHtml = `<button class="filter-btn" data-cat="${cat}" onclick="filterByCat('${cat}')">${CATEGORIES_MAP[cat].split(' ')[0]}</button>`;
+        filterBar.innerHTML += btnHtml;
+    });
+}
+
+function filterByCat(cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.filter-btn[data-cat="${cat}"]`).classList.add('active');
+
+    renderProducts(cat);
+
+    const productSectionElement = document.getElementById('productSections');
+    if (productSectionElement) {
+        productSectionElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+/* ===== Product Modal Logic (Enhanced) ===== */
+const productModal = document.getElementById('productModal');
+document.getElementById('modalClose').addEventListener('click', closeProductModal);
+productModal.addEventListener('click', (e) => {
+    if (e.target === productModal) closeProductModal();
+});
+
+function openProductModal(id) {
+    if(isEditMode) return; 
+
+    const product = PRODUCTS.find(p => p.id === id);
+    if (!product) return;
+
+    currentModalProductId = id;
+
+    document.getElementById('modalHeader').textContent = product.name;
+    document.getElementById('modalImage').src = product.img;
+    document.getElementById('modalDescription').textContent = product.desc;
+    document.getElementById('modalPrice').textContent = formatPrice(product.price);
+    
+    document.getElementById('modalAddToCartBtn').onclick = () => {
+        addItemToCart(product.id, product.name, product.price);
+        closeProductModal();
+    };
+
+    document.getElementById('modalCheckoutBtn').onclick = () => {
+        addItemToCart(product.id, product.name, product.price);
+        closeProductModal();
+        document.getElementById('cartModal').classList.add('open'); 
+        document.getElementById('cartModal').setAttribute('aria-hidden', 'false');
+    };
+
+    productModal.classList.add('open');
+    productModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeProductModal() {
+    productModal.classList.remove('open');
+    productModal.setAttribute('aria-hidden', 'true');
+    currentModalProductId = null;
+}
+
+/* ===== General Initialization & UX ===== */
+document.addEventListener('DOMContentLoaded', ()=>{
+    loadProductsFromStorage(); // First, load existing data
+    
+    // Apply font size from localStorage
+    const initialScale = parseFloat(localStorage.getItem('fontSizeScale') || 1);
+    document.documentElement.style.fontSize = (16 * initialScale) + 'px';
+
+    // Render products and filter buttons
+    renderProducts();
+    renderFilterBar();
+
+    updateCartDisplay(); 
+
+    // Add event listener for the new edit button
+    document.getElementById('editModeBtn').addEventListener('click', toggleEditMode);
+});
+
+// Hero Banner animation on load
+window.addEventListener('load', () => {
+  const heroImage = document.querySelector('.hero-banner img');
+  if (heroImage) {
+    heroImage.classList.add('animate');
+  }
+});
+
+
+/* ===== Other Functions (Accessibility, WhatsApp, Menu, Slider) ===== */
+
+// Accessibility
+function adjustFont(scale){
+  const currentScale = parseFloat(localStorage.getItem('fontSizeScale') || 1);
+  const newScale = scale * currentScale;
+  document.documentElement.style.fontSize = (16 * newScale) + 'px';
+  localStorage.setItem('fontSizeScale', newScale);
+}
+
+document.getElementById('accessBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  const accessMenu = document.getElementById('accessMenu');
+  const isOpen = accessMenu.classList.contains('open');
+  accessMenu.classList.toggle('open');
+  document.getElementById('accessBtn').setAttribute('aria-expanded', String(!isOpen));
+  accessMenu.setAttribute('aria-hidden', String(isOpen));
+});
+document.addEventListener('click', (e)=> { 
+  const accessMenu = document.getElementById('accessMenu');
+  const accessBtn = document.getElementById('accessBtn');
+  if(accessMenu.classList.contains('open') && !e.target.closest('#accessMenu') && !e.target.closest('#accessBtn')){
+    accessMenu.classList.remove('open');
+    accessBtn.setAttribute('aria-expanded', 'false');
+    accessMenu.setAttribute('aria-hidden', 'true');
+  }
+});
+
+// WhatsApp general
+function openWhatsapp(){
+  const msg = encodeURIComponent("שלום, הגעתי דרך אתר אור הסת\"ם ואשמח לשמוע פרטים נוספים.");
+  window.open("https://wa.me/972536809028?text="+msg, "_blank");
+}
+document.getElementById('whatsappBtn').addEventListener('click', openWhatsapp);
+document.getElementById('whatsappBtn').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openWhatsapp();
+    }
+});
+
+// Main Menu (Hamburger)
+document.getElementById('menuBtn').addEventListener('click', (e)=>{    
+  e.stopPropagation();    
+  const menuContent = document.getElementById('menuContent');    
+  const isOpen = menuContent.classList.contains('open');
+  menuContent.classList.toggle('open');
+  document.getElementById('menuBtn').setAttribute('aria-expanded', String(!isOpen));
+  menuContent.setAttribute('aria-hidden', String(isOpen));
+});    
+document.addEventListener('click',(e)=>{    
+  const menuContent = document.getElementById('menuContent');    
+  const menuBtn = document.getElementById('menuBtn');    
+  if(menuContent.classList.contains('open') && !e.target.closest('.menu-content') && !e.target.closest('#menuBtn')){    
+    menuContent.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuContent.setAttribute('aria-hidden', 'true');
+  }    
+});    
+
+
+// Close Modals/Menus on ESC
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    if(document.getElementById('productModal').classList.contains('open')){
+      closeProductModal();
+    }
+    if(document.getElementById('cartModal').classList.contains('open')){
+      document.getElementById('cartModal').classList.remove('open');
+      document.getElementById('cartModal').setAttribute('aria-hidden', 'true');
+    }
+    if(document.getElementById('menuContent').classList.contains('open')){
+      document.getElementById('menuContent').classList.remove('open');
+      document.getElementById('menuBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('menuContent').setAttribute('aria-hidden', 'true');
+    }
+    if(document.getElementById('accessMenu').classList.contains('open')){
+      document.getElementById('accessMenu').classList.remove('open');
+      document.getElementById('accessBtn').setAttribute('aria-expanded', 'false');
+      document.getElementById('accessMenu').setAttribute('aria-hidden', 'true');
+    }
+    // Exit edit mode on ESC
+    if(isEditMode){
+        toggleEditMode();
+    }
+  }
+});
+</script>
+</body>
+</html>
